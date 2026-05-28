@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Orkestrator: status",
+      "type": "shell",
+      "command": "python -m orkestrator status",
+      "problemMatcher": []
+    },
+    {
+      "label": "Orkestrator: dry-run task",
+      "type": "shell",
+      "command": "python -m orkestrator run '${input:orkTask}' --dry-run",
+      "problemMatcher": []
+    },
+    {
+      "label": "Orkestrator: step",
+      "type": "shell",
+      "command": "python -m orkestrator step",
+      "problemMatcher": []
+    },
+    {
+      "label": "Orkestrator: verify",
+      "type": "shell",
+      "command": "python -m orkestrator verify",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "orkTask",
+      "type": "promptString",
+      "description": "Task for Claude/Codex orchestration"
+    }
+  ]
+}

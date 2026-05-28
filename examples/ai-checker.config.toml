@@ -1,0 +1,58 @@
+# Example Orkestrator config for AI-Checker.
+# Copy to /Users/eric/ai-content-checker/.agent/config.toml after `ork init`
+# and adjust only after reading the active AI-Checker gate.
+
+[project]
+name = "AI-Checker"
+max_loops = 3
+dry_run_default = true
+required_start_files = [
+  "CURRENT_STATUS.md",
+  "BACKLOG.md",
+  "OPERATING_RULES.md",
+  "docs/Claude_reply_format.md",
+  "docs/protocols/obsidian_documentation_workflow.md",
+  "docs/protocols/codex_review_logging_protocol.md",
+  "logs/index.md",
+]
+
+[paths]
+repo_path = "/Users/eric/ai-content-checker"
+vault_path = "/Users/eric/obsidian-vault/AI-Checker"
+agent_dir = ".agent"
+
+[agents.claude]
+executable = "/usr/local/bin/claude"
+args = ["-p", "--output-format", "json", "--permission-mode", "bypassPermissions", "--add-dir", "/Users/eric/obsidian-vault/AI-Checker"]
+
+[agents.codex]
+executable = "codex"
+args = ["exec", "-s", "read-only", "--add-dir", "/Users/eric/obsidian-vault/AI-Checker"]
+sandbox = "read-only"
+
+[verification]
+test_commands = [
+  "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_candidate_harness.py"
+]
+
+[readonly_probe]
+enabled = true
+run_before_codex = true
+railway_status = true
+db_snapshot = true
+timeout_seconds = 120
+python_executable = ".venv/bin/python"
+
+[safety]
+forbidden_patterns = [
+  "scripts/promote_baseline.py",
+  "scripts/train_readiness_v2.py",
+  "scripts/migrate_to_db.py --apply",
+  "railway deployment up",
+  "railway variable set",
+  "vendor rescan",
+  "full bulk re-audit",
+  "git reset --hard",
+  "git checkout --",
+  "rm -rf",
+]
